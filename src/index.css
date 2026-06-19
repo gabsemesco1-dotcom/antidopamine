@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary-color: #001e40;
+  --primary-container-color: #003366;
+  --secondary-color: #255ea7;
+  --secondary-container-color: #7eaffd;
+  --tertiary-color: #171f24;
+  --background-color: #fcf9f8;
+  --surface-color: #fcf9f8;
+  --surface-container-color: #f0edec;
+  --surface-container-low-color: #f6f3f2;
+  --surface-container-high-color: #ebe7e7;
+  --surface-container-lowest-color: #ffffff;
+  --on-background-color: #1c1b1b;
+  --on-surface-color: #1c1b1b;
+  --on-surface-variant-color: #43474f;
+  --outline-color: #737780;
+  --outline-variant-color: #c3c6d1;
+  --error-color: #ba1a1a;
+  --on-error-color: #ffffff;
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --shadow-color: rgba(0, 30, 64, 1);
+}
+
+.dark {
+  --primary-color: #7eaffd;
+  --primary-container-color: #1e293b;
+  --secondary-color: #4b88e4;
+  --secondary-container-color: #0f172a;
+  --tertiary-color: #f1f5f9;
+  --background-color: #0a0f18;
+  --surface-color: #111827;
+  --surface-container-color: #1f2937;
+  --surface-container-low-color: #0d131f;
+  --surface-container-high-color: #374151;
+  --surface-container-lowest-color: #111827;
+  --on-background-color: #f3f4f6;
+  --on-surface-color: #f9fafb;
+  --on-surface-variant-color: #9cb3c9;
+  --outline-color: #6b7280;
+  --outline-variant-color: #4b5563;
+  --error-color: #ef4444;
+  --on-error-color: #ffffff;
+  --white-color: #111827;
+  --black-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+}
+
+@theme {
+  --color-primary: var(--primary-color);
+  --color-primary-container: var(--primary-container-color);
+  --color-secondary: var(--secondary-color);
+  --color-secondary-container: var(--secondary-container-color);
+  --color-tertiary: var(--tertiary-color);
+  --color-background: var(--background-color);
+  --color-surface: var(--surface-color);
+  --color-surface-container: var(--surface-container-color);
+  --color-surface-container-low: var(--surface-container-low-color);
+  --color-surface-container-high: var(--surface-container-high-color);
+  --color-surface-container-lowest: var(--surface-container-lowest-color);
+  --color-on-background: var(--on-background-color);
+  --color-on-surface: var(--on-surface-color);
+  --color-on-surface-variant: var(--on-surface-variant-color);
+  --color-outline: var(--outline-color);
+  --color-outline-variant: var(--outline-variant-color);
+  --color-error: var(--error-color);
+  --color-on-error: var(--on-error-color);
+  --color-white: var(--white-color);
+  --color-black: var(--black-color);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .shiny-navy-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-container-color) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shiny-navy-gradient::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  }
+
+  .shiny-button {
+    position: relative;
+    overflow: hidden;
+    background: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: var(--white-color);
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shiny-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 50%);
+    pointer-events: none;
+  }
+
+  .shiny-button:hover {
+    opacity: 0.9;
+  }
+
+  .shiny-button:active {
+    transform: translateY(1px);
+  }
+
+  /* Sharp elements with flat shadow */
+  .retro-card {
+    border: 1px solid var(--outline-color);
+    background-color: var(--white-color);
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    transition: all 150ms ease;
+  }
+  
+  .retro-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-color);
+    border-color: var(--primary-color);
+  }
+
+  .retro-card-interactive:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+  }
+
+  .active-lift:focus-within {
+    border: 2px solid var(--primary-color);
+    background-color: var(--white-color);
+  }
+
+  .glossy-card {
+    border: 1px solid var(--outline-variant);
+    background-color: var(--white-color);
+    transition: all 150ms ease;
+  }
+
+  .glossy-card:hover {
+    border-color: var(--primary-color);
+  }
+}
+
+/* Global Reset overrides for standard sharp-corner UI requested */
+* {
+  border-radius: 0px !important;
+}
+
+/* Keep user avatar circled as displayed in top-appbar headers in source images */
+.rounded-avatar, .rounded-avatar * {
+  border-radius: 9999px !important;
+}
+
+/* Custom linear animation loops */
+@keyframes heart-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.animate-pulse-slow {
+  animation: heart-pulse 3s infinite ease-in-out;
+}

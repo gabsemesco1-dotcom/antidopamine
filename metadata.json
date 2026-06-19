@@ -1,0 +1,6 @@
+{
+  "name": "AntiDopamine",
+  "description": "A high-contrast focus app for university students that blocks distractions, tracks focus streaks, and quantifies performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
