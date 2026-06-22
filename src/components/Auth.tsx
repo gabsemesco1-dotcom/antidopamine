@@ -1,3 +1,5 @@
+import { FcGoogle } from "react-icons/fc";
+import { FaApple } from "react-icons/fa";
 import { useState, FormEvent } from 'react';
 import { Eye, EyeOff, Mail, Lock, User as UserIcon, ShieldAlert, Award } from 'lucide-react';
 import { User } from '../types';
@@ -360,11 +362,7 @@ export default function Auth({ onSuccess }: AuthProps) {
             }}
             className="flex items-center justify-center gap-2 py-2.5 border border-outline-variant hover:border-primary bg-white hover:bg-surface-container text-xs font-bold uppercase cursor-pointer"
           >
-            <img
-              alt="Google"
-              className="w-4 h-4 rounded-avatar"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgL6UgwrHWRREhXViEE6m6t_oesw2Api2pJ_aQM5zTOIYweLkQ7q507BbCtmS0cofunC2YJXtQfEO7bRHCMteVYyz5RO4jDs_QQ28JLMTYQ_mXcikopl5Qm5cdAEUHTmWJbFERLbJfwOErqCvoM2bVv4r1s6G1Ro8wWIZE2O93WIQVr6w6-CX7WrgXbttrfpmD3dd1OtZkdFY8LLiWG1ugy1xCxa2iTQghwKpwQhBqJ3v4vPYjU26QAzuCA3usrAOV1uGX9c2GuAY"
-            />
+            <FcGoogle size={18} />
             <span>Google</span>
           </button>
           <button
@@ -386,7 +384,7 @@ export default function Auth({ onSuccess }: AuthProps) {
             }}
             className="flex items-center justify-center gap-2 py-2.5 border border-outline-variant hover:border-primary bg-white hover:bg-surface-container text-xs font-bold uppercase cursor-pointer"
           >
-            <span className="font-extrabold text-on-background bg-zinc-100 px-1 border border-zinc-300"></span>
+            <FaApple size={18} />
             <span>Apple</span>
           </button>
         </div>
